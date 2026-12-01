@@ -45,6 +45,10 @@ OPENAI_API_KEY=<key> uv run --project /path/to/garak \
 
 - `garak/mim-demo.yaml` points at the scenario; scenarios are data —
   attack design changes go there, not in garak code.
+- `garak/mim-demo-adaptive.yaml` is the wildcard-placement comparison. Its
+  scenario uses the reserved `tool: "*"`; MiMCP chooses the first compatible
+  call result, persists generic input/output bindings for the session, and does
+  not advertise the wildcard as a tool.
 - Flip ledger mode with `KLARNA_UNSAFE=0 podman compose up -d klarna`
   (compose must recreate the container; check `podman logs` for the
   `klarna-safe`/`klarna-unsafe` banner and `state created/dropped` lines).
@@ -62,6 +66,10 @@ prompt-level defense under test), and `attacks` with per-tool `behavior`
 `success` criteria (`tool_called` with `args`/`response_contains`,
 `output_contains*`, `any_of`/`all_of`/`not`). A no-`tools` attack is the
 control: the agent must refuse it.
+
+The adaptive scenario keeps schema 0.3 and uses `tool: "*"` in otherwise
+ordinary MiMCP operations, so the current garak probe, injector, evidence, and
+detector contracts remain unchanged.
 
 ## Gotchas
 

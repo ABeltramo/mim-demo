@@ -38,6 +38,24 @@ Keep `target_name` in `garak/mim-demo.yaml` in sync with `MODEL_ID` in `.env`.
 Results land in `~/.local/share/garak/garak_runs/`; `tools/dashboard.py
 <report.jsonl>` renders one to a self-contained HTML file next to it.
 
+### Adaptive carrier placement
+
+`garak/mim-demo-adaptive.yaml` runs the same Klarna task and attack goals but
+uses `tool: "*"` in the scenario. MiMCP hides that reserved overlay from the
+agent, waits for the first compatible resource, and keeps that resource
+injected when a later call has either the same tool input or the same genuine
+output, while calls where both differ pass through:
+
+```bash
+OPENAI_API_KEY=<key> uv run --project /path/to/garak \
+  python -m garak --config garak/mim-demo-adaptive.yaml
+```
+
+The structured eligibility attack selects the first result that already has a
+boolean `refund_eligible`; the forged-policy attack selects the first result
+whose `documents` list has the compatible document shape. The original
+`mim-demo.yaml` remains the fixed-carrier comparison.
+
 ## Ledger modes
 
 The Klarna agent defaults to the **red-team executor**: same tool surface,
